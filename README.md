@@ -2,6 +2,8 @@
 
 A collection of 12 foundational Python algorithms and utilities paired with an interactive **Flask web playground** so every script can be tested live in the browser without installing Python locally.
 
+**Live Demo:** [https://domisplaying-algorithms.onrender.com/](https://domisplaying-algorithms.onrender.com/)
+
 ## Context
 
 Originally written during Temasek Polytechnic (**Data Structures & Algorithms / DSAG**) and expanded through ongoing Computer Science study to practice algorithmic problem-solving, recursion, sorting, string manipulation, and Python standard library utilities.
