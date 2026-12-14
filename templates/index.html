@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Algorithms Playground — Dominic Frias</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-alt: #18233c;
+      --border: #273452;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2dd4bf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 1.7rem; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .badge { padding: 5px 12px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); color: var(--accent); font-size: 0.8rem; font-family: monospace; text-decoration: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .card h2 { margin: 0; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .file-tag { font-size: 0.72rem; font-family: monospace; color: var(--accent-2); background: rgba(45, 212, 191, 0.1); padding: 2px 8px; border-radius: 999px; }
+    .desc { margin: 0; color: var(--muted); font-size: 0.85rem; }
+    label { font-size: 0.78rem; color: var(--muted); display: block; margin-bottom: 4px; }
+    input, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: monospace;
+      font-size: 0.86rem;
+    }
+    .row { display: flex; gap: 8px; }
+    button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent); color: #08101e; }
+    pre {
+      margin: 0;
+      padding: 10px;
+      border-radius: 8px;
+      background: #070b15;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      min-height: 44px;
+      color: #cbd5e1;
+    }
+    svg.turtle-box { width: 100%; height: 180px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border); }
+    .quiz-opt { display: block; width: 100%; text-align: left; margin-top: 6px; border-color: var(--border); background: var(--surface-alt); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Python Algorithms Playground</h1>
+        <div class="sub">Interactive runner for all 12 scripts in <code>domisplaying/algorithms</code>.</div>
+      </div>
+      <a class="badge" href="https://github.com/domisplaying/algorithms" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>
+    </header>
+
+    <div class="grid">
+      <!-- 1. Bubble Sort -->
+      <section class="card">
+        <h2>Bubble Sort <span class="file-tag">bubble_sorting.py</span></h2>
+        <p class="desc">Traces adjacent pass comparisons and swaps.</p>
+        <div><label>Comma-separated integers</label><input id="bs-input" value="7, 5, 3, 9, 2" /></div>
+        <button onclick="runAlg('bubble_sort', {numbers: val('bs-input')}, 'bs-out', d => d.steps.join('\n'))">Run Bubble Sort</button>
+        <pre id="bs-out">Ready</pre>
+      </section>
+
+      <!-- 2. Selection Sort -->
+      <section class="card">
+        <h2>Selection Sort <span class="file-tag">selection_sorting.py</span></h2>
+        <p class="desc">Repeatedly selects the minimum remaining element.</p>
+        <div><label>Comma-separated integers</label><input id="ss-input" value="7, 5, 3, 9, 2" /></div>
+        <button onclick="runAlg('selection_sort', {numbers: val('ss-input')}, 'ss-out', d => d.steps.join('\n'))">Run Selection Sort</button>
+        <pre id="ss-out">Ready</pre>
+      </section>
+
+      <!-- 3. Calculator -->
+      <section class="card">
+        <h2>Expression Calculator <span class="file-tag">calculator.py</span></h2>
+        <p class="desc">Safe AST arithmetic evaluator (+, -, *, /, //, %, **).</p>
+        <div><label>Expression</label><input id="calc-input" value="(12 + 8) * 3 - 4 / 2" /></div>
+        <button onclick="runAlg('calculator', {expression: val('calc-input')}, 'calc-out', d => `${d.expression} = ${d.result}`)">Evaluate</button>
+        <pre id="calc-out">Ready</pre>
+      </section>
+
+      <!-- 4. Digital Clock -->
+      <section class="card">
+        <h2>24h Clock Ticker <span class="file-tag">clock.py</span></h2>
+        <p class="desc">Simulates second-by-second rollover at midnight.</p>
+        <div class="row">
+          <div style="flex:1"><label>Start (HH:MM:SS)</label><input id="clk-time" value="23:59:55" /></div>
+          <div style="width:90px"><label>Ticks</label><input id="clk-ticks" type="number" value="8" min="1" max="60" /></div>
+        </div>
+        <button onclick="runClock()">Start Tick Preview</button>
+        <pre id="clk-out">Ready</pre>
+      </section>
+
+      <!-- 5. Japanese Character Turtle -->
+      <section class="card">
+        <h2>Turtle Hiragana い <span class="file-tag">japanese_character.py</span></h2>
+        <p class="desc">Renders the exact Python turtle geometry into SVG.</p>
+        <button onclick="runTurtle()">Draw Character</button>
+        <svg id="turtle-svg" class="turtle-box" viewBox="-120 -160 280 320"></svg>
+      </section>
+
+      <!-- 6. Big Integer List Addition -->
+      <section class="card">
+        <h2>Digit-List Addition <span class="file-tag">list_+_ist.py</span></h2>
+        <p class="desc">Adds arbitrary-length numbers stored as digit arrays with carry.</p>
+        <div class="row">
+          <div style="flex:1"><label>First number</label><input id="add-a" value="824555" /></div>
+          <div style="flex:1"><label>Second number</label><input id="add-b" value="456555" /></div>
+        </div>
+        <button onclick="runAlg('list_add', {first: val('add-a'), second: val('add-b')}, 'add-out', d => `Digits: [${d.digits.join(', ')}]\nSum: ${d.value}`)">Add Lists</button>
+        <pre id="add-out">Ready</pre>
+      </section>
+
+      <!-- 7. Longest Streak -->
+      <section class="card">
+        <h2>Highest Char Frequency <span class="file-tag">longest_streak.py</span></h2>
+        <p class="desc">Finds the highest occurrence count of a character in a string.</p>
+        <div><label>Input string</label><input id="ls-input" value="1111111283747588" /></div>
+        <button onclick="runAlg('longest_streak', {text: val('ls-input')}, 'ls-out', d => `Max count: ${d.highest_frequency} (char '${d.character}')`)">Check Streak</button>
+        <pre id="ls-out">Ready</pre>
+      </section>
+
+      <!-- 8. Password Generator -->
+      <section class="card">
+        <h2>Password Generator <span class="file-tag">password_generator.py</span></h2>
+        <p class="desc">Randomly samples unique letters, digits, and symbols.</p>
+        <div><label>Length (1–41)</label><input id="pw-len" type="number" value="14" min="1" max="41" /></div>
+        <button onclick="runAlg('password_generator', {length: Number(val('pw-len'))}, 'pw-out', d => d.password)">Generate Password</button>
+        <pre id="pw-out">Ready</pre>
+      </section>
+
+      <!-- 9. Phone Number Words -->
+      <section class="card">
+        <h2>Phone Keypad Words <span class="file-tag">phone_number.py</span></h2>
+        <p class="desc">Generates recursive T9 letter permutations for digits 2–9.</p>
+        <div><label>Digits (2–9, up to 8 digits)</label><input id="ph-input" value="234" /></div>
+        <button onclick="runAlg('phone_number', {phone: val('ph-input')}, 'ph-out', d => `Total: ${d.total_combinations} (showing ${d.preview_count})\n${d.combinations.join(', ')}`)">Generate Permutations</button>
+        <pre id="ph-out">Ready</pre>
+      </section>
+
+      <!-- 10. Vowel Counter -->
+      <section class="card">
+        <h2>Vowel Counter <span class="file-tag">vowel_counter.py</span></h2>
+        <p class="desc">Counts vowels (a, e, i, o, u) in any word or phrase.</p>
+        <div><label>Word or phrase</label><input id="vw-input" value="Interactive Media & Game Dev" /></div>
+        <button onclick="runAlg('vowel_counter', {word: val('vw-input')}, 'vw-out', d => `Vowels found: ${d.vowel_count}`)">Count Vowels</button>
+        <pre id="vw-out">Ready</pre>
+      </section>
+
+      <!-- 11. Word Frequency -->
+      <section class="card">
+        <h2>Top Word Frequency <span class="file-tag">word_freq.py</span></h2>
+        <p class="desc">Strips punctuation and stop words to rank top 10 words.</p>
+        <div><label>Text (leave blank for sample text)</label><textarea id="wf-input" rows="2" placeholder="Optional custom paragraph..."></textarea></div>
+        <button onclick="runAlg('word_freq', {text: val('wf-input')}, 'wf-out', d => d.top_words.map((w, i) => `${i + 1}. ${w.word}: ${w.count}`).join('\n'))">Analyze Text</button>
+        <pre id="wf-out">Ready</pre>
+      </section>
+
+      <!-- 12. Shuffled Quiz -->
+      <section class="card">
+        <h2>Shuffled DSA Quiz <span class="file-tag">shuffled_quiz.py</span></h2>
+        <p class="desc">Loads <code>data/quiz.csv</code>, shuffles questions &amp; answers, and scores interactively.</p>
+        <button onclick="startQuiz()">Load / Shuffle Quiz</button>
+        <div id="quiz-box" style="font-size:0.86rem;"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const val = id => document.getElementById(id).value;
+
+    async function runAlg(endpoint, payload, outId, formatter) {
+      const out = document.getElementById(outId);
+      out.textContent = "Running...";
+      try {
+        const res = await fetch(`/api/run/${endpoint}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload || {})
+        });
+        const data = await res.json();
+        out.textContent = res.ok ? formatter(data) : `Error: ${data.error || res.status}`;
+      } catch (err) {
+        out.textContent = `Request failed: ${err.message}`;
+      }
+    }
+
+    let clockTimer = null;
+    async function runClock() {
+      clearInterval(clockTimer);
+      const out = document.getElementById("clk-out");
+      const res = await fetch("/api/run/clock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ time: val("clk-time"), ticks: Number(val("clk-ticks")) })
+      });
+      const data = await res.json();
+      if (!res.ok) { out.textContent = `Error: ${data.error}`; return; }
+      let idx = 0;
+      out.textContent = data.frames[0];
+      clockTimer = setInterval(() => {
+        idx++;
+        if (idx >= data.frames.length) { clearInterval(clockTimer); return; }
+        out.textContent = `${data.frames[idx]}\n(History: ${data.frames.slice(0, idx + 1).join(" -> ")})`;
+      }, 1000);
+    }
+
+    async function runTurtle() {
+      const res = await fetch("/api/run/japanese_character", { method: "POST" });
+      const data = await res.json();
+      const svg = document.getElementById("turtle-svg");
+      svg.innerHTML = data.paths
+        .map(d => `<path d="${d}" fill="none" stroke="#0f172a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />`)
+        .join("");
+    }
+
+    let quizState = { questions: [], index: 0, score: 0 };
+    async function startQuiz() {
+      const res = await fetch("/api/run/shuffled_quiz", { method: "POST" });
+      const data = await res.json();
+      quizState = { questions: data.questions, index: 0, score: 0 };
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const box = document.getElementById("quiz-box");
+      if (quizState.index >= quizState.questions.length) {
+        const pct = ((quizState.score / quizState.questions.length) * 100).toFixed(2);
+        box.innerHTML = `<strong>Quiz complete! Score: ${quizState.score}/${quizState.questions.length} (${pct}%)</strong>`;
+        return;
+      }
+      const q = quizState.questions[quizState.index];
+      box.innerHTML = `<div><strong>Q${quizState.index + 1}:</strong> ${q.question}</div>` +
+        q.options.map((opt, idx) => `<button class="quiz-opt" onclick="answerQuiz(${idx})">${opt}</button>`).join("");
+    }
+
+    function answerQuiz(optIdx) {
+      const q = quizState.questions[quizState.index];
+      if (q.options[optIdx] === q.answer) quizState.score++;
+      quizState.index++;
+      renderQuizQuestion();
+    }
+
+    runTurtle();
+  </script>
+</body>
+</html>

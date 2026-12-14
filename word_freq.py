@@ -1,19 +1,21 @@
+from pathlib import Path
+
 all_in_file = []
 all_in_stop_english = []
 
-book_file=r"C:\Users\65945\OneDrive - Temasek Polytechnic\Semester_2\DSAG-Data Structures and Algorithms\Assesments\book_04.txt"
-with open(book_file,'r', encoding="utf-8") as f:
+book_file = Path(__file__).parent / "data" / "sample_book.txt"
+with open(book_file, 'r', encoding="utf-8") as f:
     for name in f:
         all_in_file.append(name.rstrip())
-        
-stop_english_file=r"C:\Users\65945\OneDrive - Temasek Polytechnic\Semester_2\DSAG-Data Structures and Algorithms\Assesments\stop_words_english.txt"
-with open(stop_english_file,'r', encoding="utf-8") as f:
+
+stop_english_file = Path(__file__).parent / "data" / "stop_words_english.txt"
+with open(stop_english_file, 'r', encoding="utf-8") as f:
     for name in f:
         all_in_stop_english.append(name.rstrip())
 
-#remove \ufeff which is not part of the book
-length = len(all_in_file[0])
-all_in_file[0] = all_in_file[0][1:length]
+#remove \ufeff if present at the start of the file
+if all_in_file and all_in_file[0].startswith("\ufeff"):
+    all_in_file[0] = all_in_file[0][1:]
 
 #Convert to a string
 use_str = ''

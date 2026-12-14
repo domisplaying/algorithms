@@ -1,0 +1,30 @@
+What is the worst-case time complexity of Bubble Sort?
+O(n^2)
+O(n log n)
+O(n)
+O(1)
+Which data structure operates on a Last-In, First-Out (LIFO) principle?
+Stack
+Queue
+Binary Search Tree
+Hash Table
+Which Python keyword defines a function?
+def
+func
+lambda
+define
+What does Big O notation primarily measure?
+How runtime or space grows with input size
+The exact number of CPU cycles
+The file size in bytes
+The compiler optimization level
+Which sorting algorithm repeatedly selects the minimum remaining element?
+Selection Sort
+Merge Sort
+Quick Sort
+Counting Sort
+In a binary tree, what is a node with no children called?
+Leaf node
+Root node
+Internal edge
+Sibling node

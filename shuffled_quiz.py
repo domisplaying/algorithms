@@ -1,3 +1,4 @@
+from pathlib import Path
 import random
 congrat_phrases = ["Good Job!", "Awesome", "Correct!"]
 all_in_file = []
@@ -8,7 +9,7 @@ randomise_questions = []
 score = 0.00
 
 #get the text inside the quiz.csv file
-file = r"C:\Users\65945\OneDrive - Temasek Polytechnic\Semester_2\DSAG-Data Structures and Algorithms\Assesments\quiz.csv"
+file = Path(__file__).parent / "data" / "quiz.csv"
 with open(file,'r') as f:
     for name in f:
         all_in_file.append(name.rstrip())
